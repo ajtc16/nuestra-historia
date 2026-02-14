@@ -98,12 +98,42 @@ const bgm = document.getElementById("bgm");
 const audioBtn = document.getElementById("audioBtn");
 
 let isPlaying = false;
+let musicStarted = false;
 
-audioBtn?.addEventListener("click", async () => {
+// Función para iniciar música
+async function startMusic() {
+  if (musicStarted) return;
+
+  try {
+    await bgm.play();
+    isPlaying = true;
+    musicStarted = true;
+    audioBtn.textContent = "Música: ON";
+    audioBtn.style.background = "linear-gradient(135deg, rgba(255,107,157,0.4) 0%, rgba(255,71,119,0.3) 100%)";
+  } catch (err) {
+    console.log("Esperando interacción para música...");
+  }
+}
+
+// Intentar reproducir inmediatamente
+startMusic();
+
+// Si no funcionó, iniciar con el primer scroll
+window.addEventListener("scroll", () => startMusic(), { once: true });
+
+// O con el primer click/touch en cualquier parte
+document.addEventListener("click", () => startMusic(), { once: true });
+document.addEventListener("touchstart", () => startMusic(), { once: true });
+
+// Botón para pausar/reanudar
+audioBtn?.addEventListener("click", async (e) => {
+  e.stopPropagation(); // Evitar que dispare el listener de click del document
+
   try {
     if (!isPlaying) {
       await bgm.play();
       isPlaying = true;
+      musicStarted = true;
       audioBtn.textContent = "Música: ON";
       audioBtn.style.background = "linear-gradient(135deg, rgba(255,107,157,0.4) 0%, rgba(255,71,119,0.3) 100%)";
     } else {
