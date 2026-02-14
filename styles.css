@@ -1,0 +1,404 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap');
+
+:root{
+  --bg: #0a0812;
+  --card: #1a1220;
+  --text: #fff5f8;
+  --muted: #e8d5dc;
+  --accent: #ff6b9d;
+  --accent2: #ff4777;
+  --gold: #ffd700;
+  --pink-glow: rgba(255,107,157,0.4);
+  --glass: rgba(30,15,25,.85);
+  --shadow: 0 20px 60px rgba(255,75,130,.15), 0 8px 25px rgba(0,0,0,.4);
+  --radius: 24px;
+  --max: 720px;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior: smooth; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family: "Nunito", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 0%, rgba(120,30,80,0.4) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 60% at 80% 20%, rgba(180,50,100,0.2) 0%, transparent 40%),
+    radial-gradient(ellipse 80% 50% at 20% 80%, rgba(100,30,70,0.3) 0%, transparent 40%),
+    linear-gradient(180deg, #0a0812 0%, #150a14 50%, #0d0810 100%);
+  color:var(--text);
+  overflow-x: hidden;
+}
+
+/* Corazones flotantes */
+.hearts-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0;
+  animation: floatHeart 8s ease-in-out infinite;
+}
+
+@keyframes floatHeart {
+  0% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(0deg) scale(0.5);
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20vh) rotate(360deg) scale(1);
+  }
+}
+
+/* Topbar */
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: linear-gradient(180deg, rgba(20,10,18,0.95) 0%, rgba(20,10,18,0.85) 100%);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,107,157,0.2);
+}
+
+.brand{
+  font-family: 'Great Vibes', cursive;
+  font-size: 26px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 50%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px var(--pink-glow);
+}
+
+.audioBtn{
+  border: 1px solid rgba(255,107,157,0.3);
+  background: linear-gradient(135deg, rgba(255,107,157,0.15) 0%, rgba(255,71,119,0.1) 100%);
+  color: var(--text);
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255,107,157,0.2);
+}
+
+.audioBtn:hover {
+  background: linear-gradient(135deg, rgba(255,107,157,0.3) 0%, rgba(255,71,119,0.2) 100%);
+  transform: scale(1.05);
+  box-shadow: 0 6px 25px rgba(255,107,157,0.35);
+}
+
+/* Container */
+.wrap{
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 30px 16px 80px;
+}
+
+/* Intro */
+.intro{
+  text-align: center;
+  padding: 50px 16px 40px;
+}
+
+.intro h1{
+  margin: 0 0 16px;
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.intro h1 .name{
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(42px, 8vw, 72px);
+  display: block;
+  background: linear-gradient(135deg, var(--accent) 0%, #ff85a8 30%, var(--gold) 60%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px var(--pink-glow));
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { filter: drop-shadow(0 0 20px var(--pink-glow)); }
+  50% { filter: drop-shadow(0 0 35px rgba(255,215,0,0.5)); }
+}
+
+.intro p{
+  margin: 0 auto;
+  max-width: 38ch;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+.hint{
+  font-size: 36px;
+  margin-top: 24px;
+  animation: bounce 1.5s infinite ease-in-out;
+  filter: drop-shadow(0 0 10px var(--pink-glow));
+}
+
+@keyframes bounce{
+  0%, 100%{ transform: translateY(0); }
+  50%{ transform: translateY(12px); }
+}
+
+/* Panels */
+.panel{
+  position: relative;
+  margin: 24px auto;
+  background: linear-gradient(145deg, rgba(40,20,35,0.6) 0%, rgba(25,12,22,0.8) 100%);
+  border: 1px solid rgba(255,107,157,0.15);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 70px rgba(255,75,130,.25), 0 10px 30px rgba(0,0,0,.5);
+}
+
+.panel img{
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.panel:hover img {
+  transform: scale(1.02);
+}
+
+/* Caption */
+.caption{
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  background: var(--glass);
+  border: 1px solid rgba(255,107,157,0.2);
+  border-radius: 20px;
+  padding: 16px 18px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.title{
+  font-family: 'Great Vibes', cursive;
+  font-size: 28px;
+  margin-bottom: 6px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text{
+  color: var(--text);
+  line-height: 1.5;
+  font-size: 15px;
+  opacity: 0.95;
+}
+
+/* Panel final */
+.end .caption{
+  bottom: 80px;
+}
+
+.final{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Botones finales */
+.shareBtn, .restartBtn {
+  border: 1px solid rgba(255,107,157,0.3);
+  background: linear-gradient(135deg, rgba(255,107,157,0.2) 0%, rgba(255,71,119,0.15) 100%);
+  color: var(--text);
+  padding: 14px 24px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(255,107,157,0.25);
+}
+
+.shareBtn:hover, .restartBtn:hover {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  transform: scale(1.08);
+  box-shadow: 0 8px 30px rgba(255,107,157,0.45);
+}
+
+/* Mensaje final de amor */
+.love-message {
+  text-align: center;
+  padding: 60px 20px 40px;
+  position: relative;
+}
+
+.love-message .big-heart {
+  font-size: 80px;
+  display: block;
+  margin-bottom: 20px;
+  animation: heartbeat 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px var(--accent));
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+  60% { transform: scale(1); }
+}
+
+.love-message h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(36px, 8vw, 56px);
+  margin: 0 0 16px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 50%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.love-message p {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 40ch;
+  margin: 0 auto;
+}
+
+/* Reveal animations */
+.reveal{
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.show{
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Animacion especial para el final */
+.end.show {
+  animation: finalReveal 1.2s ease-out;
+}
+
+@keyframes finalReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.9);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Glow effect for special panels */
+.panel:nth-child(odd)::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,107,157,0.08) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent2) 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* Mobile tweaks */
+@media (max-width: 520px){
+  .topbar { padding: 12px 14px; }
+  .brand { font-size: 22px; }
+  .audioBtn { padding: 8px 14px; font-size: 13px; }
+
+  .intro { padding: 35px 14px 30px; }
+  .intro p { font-size: 15px; }
+
+  .panel { margin: 18px auto; }
+  .caption {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 12px 14px;
+  }
+  .title { font-size: 24px; }
+  .text { font-size: 14px; }
+
+  .end .caption { bottom: 70px; }
+  .shareBtn, .restartBtn {
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+
+  .love-message .big-heart { font-size: 60px; }
+  .love-message p { font-size: 16px; }
+}
+
+/* Efecto parallax suave en scroll */
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    will-change: transform;
+  }
+}
